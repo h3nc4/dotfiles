@@ -72,6 +72,7 @@ fi
 [ -S "${XDG_RUNTIME_DIR}/bus" ] || dbus-daemon --session \
 	--address="unix:path=${XDG_RUNTIME_DIR}/bus" --fork --syslog-only
 
+[ -d "${SSH_ENV%/*}" ] || mkdir -m 0700 "${SSH_ENV%/*}"
 SSH_LOCK="${SSH_ENV}.lock"
 (
 	flock -x 9 || exit 1
