@@ -45,7 +45,6 @@ QtProject.conf
 pavucontrol.ini
 .wayland
 StardewValley/
-eden/
 tool_state
 
 # symlinks

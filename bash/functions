@@ -92,10 +92,6 @@ rmi386() {
 		doas dpkg --remove-architecture i386
 }
 
-rmsteam() {
-	rmi386 && rm -rf "${HOME}/.steam"*
-}
-
 createswap() {
 	if [ -z "$1" ]; then
 		echo "Usage: createswap <size> [filename]" >&2
@@ -210,18 +206,6 @@ get-code() {
 		doas tar xzf - --strip-components=1 -C /opt/code/ &&
 		doas ln -sf /opt/code/bin/code /usr/local/bin/code &&
 		echo "Visual Studio Code installed successfully."
-}
-
-get-minecraft() {
-	(
-		cd /tmp &&
-			doas rm -rf /opt/Prism &&
-			doas mkdir -p /opt/Prism &&
-			wget --show-progress --progress=bar -qO prism.zip https://github.com/PrismLauncher/PrismLauncher/releases/latest/download/PrismLauncher-linux-x64.zip &&
-			doas unzip -q prism.zip -d /opt/Prism/ &&
-			echo "PrismLauncher installed successfully."
-		rm -f prism.zip
-	)
 }
 
 get-torbrowser() {
