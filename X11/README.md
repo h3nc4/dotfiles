@@ -1,6 +1,6 @@
 # X11 on the RTX 5060
 
-Two changes are needed to drive the NVIDIA card. Either one alone fails with
+Driving the NVIDIA card needs both changes below. Either one alone fails with
 `Failed to acquire modesetting permission` followed by `no screens found`.
 
 ## 1. Xorg must run as root
@@ -23,7 +23,9 @@ startx ~/.config/X11/xinitrc -- vt7
 ```
 
 Login is tty1 and gettys hold tty1-tty6, so vt7 is free. Any unoccupied VT works
-as long as it is not the one you logged in on. Wired into `bash/bashrc`.
+as long as it is not the one you logged in on.
+
+`bash/bashrc` no longer does this. It starts X on the login VT, `vt${XDG_VTNR}`, because a fresh Dreamweaver install runs Xorg rootless under logind, which may open only the session's own VT and fails on vt7 with `xf86OpenConsole: Cannot open virtual console 7 (Permission denied)`. The 5060 now belongs to the win11 VM and gems drives its display from the iGPU, so nothing here needs vt7. Put it back by hand if the NVIDIA card drives X again.
 
 ## Why both are needed
 
@@ -34,10 +36,10 @@ master itself. The NVIDIA driver acquires modeset ownership directly, so it fail
 Targeting a different VT avoids KeepTty entirely.
 
 Avoiding KeepTty then means the server opens the target VT itself, and `/dev/tty7`
-is `root:tty` mode 0620 while only the login VT gets chowned to the user. Hence
-root.
+is `root:tty` mode 0620 while only the login VT gets chowned to the user. So X
+runs as root.
 
-Acquiring DRM master needs no privilege at all, so that was never the problem. The
+Acquiring DRM master doesn't need any privilege, so that was never the problem. The
 Intel iGPU never hit any of this because `modesetting` accepts a logind fd happily.
 
 ## Do not
