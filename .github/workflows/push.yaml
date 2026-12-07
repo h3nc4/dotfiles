@@ -10,7 +10,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     container:
-      image: debian:bookworm-slim
+      image: docker.io/library/debian:bookworm-slim
     steps:
       - name: Install dependencies
         run: |
@@ -34,7 +34,7 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     container:
-      image: debian:bookworm-slim
+      image: docker.io/library/debian:bookworm-slim
     steps:
       - name: Install dependencies
         run: |
