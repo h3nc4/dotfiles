@@ -1,4 +1,14 @@
 #!/bin/sh
+set -eu
 
-tr -d '\n' </tmp/bible.qotd >>"${HOME}/.local/bible.quotes"
-printf "\n" >>"${HOME}/.local/bible.quotes"
+FILE="${XDG_CACHE_HOME:-${HOME}/.cache}/bible.qotd"
+if [ ! -s "${FILE}" ]; then
+	echo "savebibqotd: no verse cached at ${FILE}, open a new shell to fetch one" >&2
+	exit 1
+fi
+
+mkdir -p "${HOME}/.local"
+{
+	tr -d '\n' <"${FILE}"
+	printf '\n'
+} >>"${HOME}/.local/bible.quotes"
