@@ -1,1 +1,3 @@
-/home/h3nc4/.local/share/ryujinx/publish/Ryujinx.sh
+#!/bin/sh
+
+exec "${XDG_DATA_HOME:-${HOME}/.local/share}/ryujinx/publish/Ryujinx.sh" "$@"

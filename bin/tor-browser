@@ -1,1 +1,3 @@
-/home/h3nc4/.local/share/torbrowser/Browser/start-tor-browser
+#!/bin/sh
+
+exec "${XDG_DATA_HOME:-${HOME}/.local/share}/torbrowser/Browser/start-tor-browser" "$@"

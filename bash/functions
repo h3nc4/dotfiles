@@ -220,7 +220,6 @@ get-torbrowser() {
 			mkdir -p "${install_dir}" &&
 			wget --show-progress --progress=bar -qO torbrowser.tar.xz "${url}" &&
 			tar -xf torbrowser.tar.xz -C "${install_dir}" --strip-components=1 &&
-			ln -sf "${install_dir}/Browser/start-tor-browser" "${HOME}/.local/bin/tor-browser" &&
 			echo "Tor Browser installed successfully at ${install_dir}."
 		rm -f torbrowser.tar.xz
 	)
