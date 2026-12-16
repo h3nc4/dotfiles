@@ -10,7 +10,7 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     container:
-      image: docker.io/library/debian:bookworm-slim
+      image: docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
     steps:
       - name: Install dependencies
         run: |
@@ -34,7 +34,7 @@ jobs:
     needs: lint
     runs-on: ubuntu-latest
     container:
-      image: docker.io/library/debian:bookworm-slim
+      image: docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
     steps:
       - name: Install dependencies
         run: |
