@@ -22,7 +22,7 @@ jobs:
             git \
             shellcheck \
             shfmt
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Lint
         run: |
           git config --global safe.directory '*'
@@ -44,7 +44,7 @@ jobs:
             git \
             gpg \
             gpg-agent
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Import gpg key
         if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         run: echo "$GPG_PRIVATE_KEY" | gpg --batch --import
